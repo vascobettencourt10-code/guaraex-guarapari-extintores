@@ -49,7 +49,7 @@ export default function BioPage() {
     },
     {
       title: "Atendimento Offshore & Marítimo",
-      subtitle: "DNV • ABS • Lloyd's • CO₂ 45 kg, SCBA, EEBD e Salvatagem",
+      subtitle: "DNV • ABS • Lloyd's • BV Marine • FPSOs, CO₂ 45 kg e SCBA",
       href: buildWhatsAppUrl(
         "Olá divisão Offshore da Guaraex! Vim pelo link da bio e preciso de atendimento/certificação marítima."
       ),
@@ -111,7 +111,7 @@ export default function BioPage() {
 
           {/* Certifications Pills */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-            {["INMETRO", "ISO 9001", "DNV", "ABS", "LLOYD'S"].map((cert) => (
+            {["INMETRO", "ISO 9001", "DNV", "ABS", "LLOYD'S", "BV MARINE"].map((cert) => (
               <span
                 key={cert}
                 className="rounded-full border border-black/10 bg-[#F5F5F7] px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#1D1D1F]"

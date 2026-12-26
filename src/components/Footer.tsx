@@ -80,7 +80,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {GUARAEX_INFO.legalName} — Todos os direitos reservados.
           </p>
-          <p>Certificações: INMETRO • ISO 9001 • DNV • ABS • Lloyd&apos;s Register</p>
+          <p>Certificações: INMETRO • ISO 9001 • DNV • ABS • Lloyd&apos;s Register • BV Marine &amp; Offshore</p>
         </div>
       </div>
     </footer>

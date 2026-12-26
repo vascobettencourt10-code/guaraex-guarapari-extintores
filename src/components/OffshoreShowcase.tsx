@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Anchor, Award, CheckCircle2, PhoneCall, Shield, Waves } from "lucide-react";
+import { Anchor, Award, CheckCircle2, Globe2, PhoneCall, Shield, Waves } from "lucide-react";
 import { CERTIFICATIONS, GUARAEX_INFO } from "@/data/guaraex";
 import { useGuaraex } from "./AccessibilityProvider";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -42,9 +42,39 @@ export function OffshoreShowcase() {
 
             <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">
               {isSimple
-                ? "Há mais de 20 anos, a Guaraex protege navios e plataformas de petróleo com o mesmo rigor exigido pelas maiores classificadoras do mundo — DNV, ABS e Lloyd's Register."
-                : "Operações offshore exigem conformidade absoluta com SOLAS, IMO e requisitos de classificadoras internacionais. Nossa equipe técnica executa inspeções a bordo e em oficina certificada com documentação rastreável."}
+                ? "Há mais de 20 anos, a Guaraex protege navios e plataformas de petróleo na Bacia de Campos e até em missões internacionais — como a inspeção dos extintores das plataformas P-80 e P-82 em Singapura — com aprovação DNV, ABS, Lloyd's e BV Marine & Offshore."
+                : "Operações offshore exigem conformidade absoluta com SOLAS, IMO e QSMS. Com equipes embarcadas na Bacia de Campos e atuação internacional (incluindo inspeção nos FPSOs P-80 e P-82 em Singapura), entregamos certificação homologada por DNV, ABS, Lloyd's Register e Bureau Veritas Marine & Offshore."}
             </p>
+
+            {/* Real Operations Highlight Cards from @guarapariextintores */}
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#FACC15]/25 bg-white/[0.04] p-4">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#FACC15] uppercase">
+                  <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Missão Internacional • Singapura
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-white">
+                  FPSOs P-80 e P-82
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-white/70">
+                  Equipe Guaraex mobilizada em Singapura para inspeção dos extintores das novas
+                  unidades destinadas ao Brasil.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#FACC15] uppercase">
+                  <Waves className="h-3.5 w-3.5" aria-hidden="true" />
+                  Bacia de Campos • Oceano Atlântico
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-white">
+                  Equipes Embarcadas & QSMS
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-white/70">
+                  Técnicos qualificados embarcados em plataformas com compromisso inegociável em
+                  segurança, saúde e meio ambiente.
+                </p>
+              </div>
+            </div>
 
             <ul className="mt-7 space-y-3">
               {OFFSHORE_CAPABILITIES.map((cap) => (
@@ -103,14 +133,13 @@ export function OffshoreShowcase() {
                   <p className="mt-1 text-[11px] leading-snug text-white/65">{c.scope}</p>
                 </div>
               ))}
-              <div className="rounded-2xl border border-[#C82820]/40 bg-[#C82820]/15 p-4">
-                <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
-                  <span className="text-sm font-bold text-white">Desde 1991</span>
-                </div>
-                <p className="mt-1 text-[11px] leading-snug text-white/80">
-                  Sede própria em Guarapari - ES atendendo todo o litoral.
-                </p>
+            </div>
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#C82820]/40 bg-[#C82820]/15 px-5 py-3.5">
+              <div className="flex items-center gap-2.5">
+                <Shield className="h-4 w-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                <span className="text-xs font-semibold text-white">
+                  Sede própria em Guarapari - ES desde 1991 • QSMS em operações terrestres e marítimas
+                </span>
               </div>
             </div>
           </div>

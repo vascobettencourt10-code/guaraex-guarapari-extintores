@@ -41,7 +41,7 @@ export function HeroSection() {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C82820]/20 bg-[#C82820]/[0.06] px-3.5 py-1.5 text-xs font-semibold text-[#A61E17]">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
-            INMETRO • ISO 9001 • DNV • ABS • LLOYD&apos;S
+            INMETRO • ISO 9001 • DNV • ABS • LLOYD&apos;S • BV MARINE
           </span>
         </motion.div>
 
@@ -159,7 +159,7 @@ export function HeroSection() {
                       <p className="text-[11px] font-medium text-[#6E6E73]">Anos</p>
                     </div>
                     <div>
-                      <p className="text-lg font-bold tracking-tight text-[#C82820]">5</p>
+                      <p className="text-lg font-bold tracking-tight text-[#C82820]">6</p>
                       <p className="text-[11px] font-medium text-[#6E6E73]">Certificações</p>
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export function HeroSection() {
         </div>
 
         {/* Certifications Strip */}
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {CERTIFICATIONS.map((cert) => (
             <div
               key={cert.id}

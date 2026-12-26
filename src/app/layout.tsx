@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Guaraex — Guarapari Extintores | Engenharia de Combate a Incêndio Onshore & Offshore",
   description:
-    "Desde 1991 em Guarapari - ES. Venda, recarga, teste hidrostático, sistemas fixos (CO₂, FM-200, Novec, Espuma, Água Neblina), SCBA/EEBD e salvatagem com certificação INMETRO, ISO 9001, DNV, ABS e Lloyd's.",
+    "Desde 1991 em Guarapari - ES. Venda, recarga, teste hidrostático, sistemas fixos (CO₂, FM-200, Novec, Espuma, Água Neblina), SCBA/EEBD e salvatagem com certificação INMETRO, ISO 9001, DNV, ABS, Lloyd's e BV Marine & Offshore.",
   keywords: [
     "Guarapari Extintores",
     "Guaraex",

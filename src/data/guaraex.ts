@@ -83,6 +83,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     simpleDesc: "Uma das mais respeitadas instituições de segurança naval do mundo aprova o laboratório técnico da Guaraex.",
     technicalDesc: "Credenciamento Lloyd's Register para serviços de engenharia de combate a incêndio, análise de agentes extintores e certificação de equipamentos de emergência.",
   },
+  {
+    id: "bv",
+    code: "BV MARINE",
+    name: "Bureau Veritas (BV Marine & Offshore)",
+    scope: "Classificadora Naval & Offshore Global",
+    simpleDesc: "Certificação internacional do Bureau Veritas que autoriza a Guaraex a inspecionar e certificar navios e grandes plataformas no Brasil e no exterior.",
+    technicalDesc: "Homologação Bureau Veritas Marine & Offshore para inspeção, ensaios e certificação de sistemas e equipamentos de combate a incêndio em unidades marítimas e FPSOs.",
+  },
 ];
 
 export type ServiceCategory =
