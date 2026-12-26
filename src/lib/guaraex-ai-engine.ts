@@ -86,7 +86,7 @@ Dados oficiais da Guaraex:
 - WhatsApp: ${GUARAEX_INFO.contacts.whatsappDisplay}
 - E-mail: ${GUARAEX_INFO.contacts.email}
 - Certificações: INMETRO, ISO 9001, DNV, ABS, Lloyd's Register e BV Marine & Offshore (Bureau Veritas).
-- Operações de destaque: equipe técnica embarcada na Bacia de Campos e missões internacionais, incluindo inspeção dos extintores dos navios-plataformas (FPSOs) P-80 e P-82 em Singapura.
+- Operações de destaque: equipe técnica embarcada na Bacia de Campos e missões internacionais, incluindo inspeção dos extintores das plataformas P-50, P-4, P-8 e P-12 em Singapura.
 - Serviços: Venda, inspeção, recarga e teste hidrostático de extintores portáteis/sobre rodas; cilindros CO2 45 kg (pesagem e medição de nível); pintura de cilindros; sistemas fixos CO2, PQS, Foam, Novec, FM-200 e Água Neblina; conjuntos de ar respirável SCBA e escape EEBD; oxigênio medicinal e análise de qualidade do ar de compressores; coletes salva-vidas autoinfláveis e roupas de imersão; teste hidrostático de mangueiras de incêndio/transferência e análise de LGE.
 Responda em português do Brasil de forma clara, confiável, objetiva e acolhedora. Nunca invente preços exatos; direcione para orçamento personalizado no WhatsApp (27) 99777-2030 quando o cliente pedir valores.`;
 
@@ -183,7 +183,7 @@ export async function generateConsultReply(req: ConsultRequest): Promise<Consult
   ];
   let fallbackReply = "";
 
-  if (q.includes("offshore") || q.includes("navio") || q.includes("plataforma") || q.includes("embarcacao") || q.includes("dnv") || q.includes("abs") || q.includes("lloyd") || q.includes("bv") || q.includes("bureau") || q.includes("singapura") || q.includes("p80") || q.includes("p82") || q.includes("solas")) {
+  if (q.includes("offshore") || q.includes("navio") || q.includes("plataforma") || q.includes("embarcacao") || q.includes("dnv") || q.includes("abs") || q.includes("lloyd") || q.includes("bv") || q.includes("bureau") || q.includes("singapura") || q.includes("p50") || q.includes("p4") || q.includes("p8") || q.includes("p12") || q.includes("solas")) {
     norms = ["SOLAS Cap. II-2 / III", "IMO MSC.1/Circ.1432", "DNV", "ABS", "Lloyd's Register", "BV Marine & Offshore"];
     recommendedServices = [
       { id: "sistema-fixo-co2-pqs-foam", title: "Inspeção de Sistemas Fixos (CO₂, Foam, FM-200, Novec)" },
@@ -196,8 +196,8 @@ export async function generateConsultReply(req: ConsultRequest): Promise<Consult
       "Quais classificadoras certificam a Guaraex?",
     ];
     fallbackReply = isSimple
-      ? "A Guaraex tem mais de 20 anos de experiência cuidando da segurança de navios e plataformas de petróleo — com técnicos embarcados na Bacia de Campos e até missões internacionais, como a inspeção dos extintores das plataformas P-80 e P-82 em Singapura! Somos aprovados por DNV, ABS, Lloyd's Register e BV Marine & Offshore."
-      : "A Guaraex atua há mais de 20 anos no segmento offshore (incluindo operações embarcadas na Bacia de Campos e inspeções internacionais como os FPSOs P-80 e P-82 em Singapura), com aprovações DNV, ABS, Lloyd's Register, BV Marine & Offshore, ISO 9001 e INMETRO. Executamos inspeções de sistemas fixos (CO₂ 45 kg, PQS, Foam, FM-200, Novec e Água Neblina), SCBA/EEBD, oxigênio medicinal, análise de ar/LGE, coletes autoinfláveis e roupas de imersão conforme SOLAS/IMO.";
+      ? "A Guaraex tem mais de 20 anos de experiência cuidando da segurança de navios e plataformas de petróleo — com técnicos embarcados na Bacia de Campos e missões internacionais, como a inspeção dos extintores das plataformas P-50, P-4, P-8 e P-12 em Singapura! Somos aprovados por DNV, ABS, Lloyd's Register e BV Marine & Offshore."
+      : "A Guaraex atua há mais de 20 anos no segmento offshore (incluindo operações embarcadas na Bacia de Campos e inspeções internacionais nas plataformas P-50, P-4, P-8 e P-12 em Singapura), com aprovações DNV, ABS, Lloyd's Register, BV Marine & Offshore, ISO 9001 e INMETRO. Executamos inspeções de sistemas fixos (CO₂ 45 kg, PQS, Foam, FM-200, Novec e Água Neblina), SCBA/EEBD, oxigênio medicinal, análise de ar/LGE, coletes autoinfláveis e roupas de imersão conforme SOLAS/IMO.";
   } else if (q.includes("cozinha") || q.includes("oleo") || q.includes("gordura") || q.includes("restaurante") || q.includes("classe k")) {
     norms = ["ABNT NBR 12693", "NFPA 10 (Classe K)", "CBMES"];
     recommendedServices = [

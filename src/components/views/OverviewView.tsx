@@ -176,7 +176,7 @@ export function OverviewView() {
                   De Guarapari à Bacia de Campos e Singapura.
                 </h2>
                 <p className="mt-2.5 text-xs leading-relaxed text-white/70">
-                  Inspeção internacional nos FPSOs <strong className="text-white">P-80 e P-82</strong>{" "}
+                  Inspeção internacional nos FPSOs <strong className="text-white">P-50, P-4, P-8 e P-12</strong>{" "}
                   em Singapura, equipes embarcadas e certificação de sistemas fixos CO₂ 45 kg, SCBA,
                   EEBD, LGE e salvatagem.
                 </p>

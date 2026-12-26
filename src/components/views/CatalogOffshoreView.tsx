@@ -115,7 +115,7 @@ export function CatalogOffshoreView() {
                 Singapura
               </p>
               <p className="mt-1 text-xs text-white/80">
-                Inspeção técnica dos extintores das plataformas FPSOs P-80 e P-82.
+                Inspeção técnica dos extintores das plataformas P-50, P-4, P-8 e P-12.
               </p>
             </div>
             <div className="rounded-2xl bg-white/[0.06] p-4">
