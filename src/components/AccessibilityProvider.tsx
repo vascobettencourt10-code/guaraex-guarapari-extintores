@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import type { ReadingMode } from "@/lib/guaraex-ai-engine";
 
 export type FontScale = "normal" | "large" | "xl";
+export type AppView = "overview" | "configurator" | "inspection" | "fleet" | "catalog";
 
 export interface QuoteCartItem {
   id: string;
@@ -12,7 +13,9 @@ export interface QuoteCartItem {
   note?: string;
 }
 
-interface AccessibilityContextValue {
+interface AppContextValue {
+  activeView: AppView;
+  setActiveView: (view: AppView) => void;
   readingMode: ReadingMode;
   setReadingMode: (mode: ReadingMode) => void;
   fontScale: FontScale;
@@ -26,20 +29,32 @@ interface AccessibilityContextValue {
   clearQuoteItems: () => void;
   isQuoteOpen: boolean;
   setIsQuoteOpen: (open: boolean) => void;
-  activeAITab: "copilot" | "dimensionar" | "inspect" | "radar";
-  setActiveAITab: (tab: "copilot" | "dimensionar" | "inspect" | "radar") => void;
-  openAIStudio: (tab: "copilot" | "dimensionar" | "inspect" | "radar") => void;
+  isCopilotOpen: boolean;
+  setIsCopilotOpen: (open: boolean) => void;
+  prefillEnv: "residencia" | "comercio" | "cozinha" | "industria" | "offshore";
+  setPrefillEnv: (env: "residencia" | "comercio" | "cozinha" | "industria" | "offshore") => void;
 }
 
-const AccessibilityContext = createContext<AccessibilityContextValue | null>(null);
+const AppContext = createContext<AppContextValue | null>(null);
 
 export function AccessibilityProvider({ children }: { children: React.ReactNode }) {
+  const [activeView, setActiveViewState] = useState<AppView>("overview");
   const [readingMode, setReadingMode] = useState<ReadingMode>("simple");
   const [fontScale, setFontScale] = useState<FontScale>("normal");
   const [highContrast, setHighContrast] = useState(false);
   const [quoteItems, setQuoteItems] = useState<QuoteCartItem[]>([]);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const [activeAITab, setActiveAITab] = useState<"copilot" | "dimensionar" | "inspect" | "radar">("copilot");
+  const [isCopilotOpen, setIsCopilotOpen] = useState(false);
+  const [prefillEnv, setPrefillEnv] = useState<
+    "residencia" | "comercio" | "cozinha" | "industria" | "offshore"
+  >("comercio");
+
+  const setActiveView = (view: AppView) => {
+    setActiveViewState(view);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute("data-font-scale", fontScale);
@@ -48,6 +63,16 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
   useEffect(() => {
     document.documentElement.setAttribute("data-contrast", highContrast ? "high" : "normal");
   }, [highContrast]);
+
+  // Support hash deep-links from /bio
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hash = window.location.hash;
+    if (hash === "#ia-studio" || hash === "#calcular") setActiveViewState("configurator");
+    else if (hash === "#inspecao") setActiveViewState("inspection");
+    else if (hash === "#frota") setActiveViewState("fleet");
+    else if (hash === "#offshore" || hash === "#servicos") setActiveViewState("catalog");
+  }, []);
 
   const addQuoteItem = (item: Omit<QuoteCartItem, "qty">, qty = 1) => {
     setQuoteItems((prev) => {
@@ -75,17 +100,11 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
 
   const clearQuoteItems = () => setQuoteItems([]);
 
-  const openAIStudio = (tab: "copilot" | "dimensionar" | "inspect" | "radar") => {
-    setActiveAITab(tab);
-    const el = document.getElementById("ia-studio");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
-    <AccessibilityContext.Provider
+    <AppContext.Provider
       value={{
+        activeView,
+        setActiveView,
         readingMode,
         setReadingMode,
         fontScale,
@@ -99,18 +118,19 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
         clearQuoteItems,
         isQuoteOpen,
         setIsQuoteOpen,
-        activeAITab,
-        setActiveAITab,
-        openAIStudio,
+        isCopilotOpen,
+        setIsCopilotOpen,
+        prefillEnv,
+        setPrefillEnv,
       }}
     >
       {children}
-    </AccessibilityContext.Provider>
+    </AppContext.Provider>
   );
 }
 
 export function useGuaraex() {
-  const ctx = useContext(AccessibilityContext);
+  const ctx = useContext(AppContext);
   if (!ctx) throw new Error("useGuaraex must be used inside AccessibilityProvider");
   return ctx;
 }
